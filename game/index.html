@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FUSEWORDS — the compound-word chain game</title>
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">FUSE<span>WORDS</span></div>
+    <div class="meters">
+      <div class="meter"><span class="label">SCORE</span><span id="score" class="value">0</span></div>
+      <div class="meter"><span class="label">CHAIN</span><span id="chain" class="value">x1</span></div>
+      <div class="meter"><span class="label">BEST</span><span id="best" class="value">0</span></div>
+      <div class="meter wide"><span class="label">TIME</span><span id="time" class="value">90</span></div>
+    </div>
+  </header>
+  <div id="timebar"><div id="timefill"></div></div>
+
+  <main>
+    <section id="screen-title" class="screen">
+      <h1>FUSE<span>WORDS</span></h1>
+      <p class="tagline">Fuse two word-halves into a real word — then chain the next one off it.</p>
+      <div class="howto">
+        <h2>HOW TO PLAY</h2>
+        <ol>
+          <li><b>Click two tiles</b> that fuse into a real compound word: <b>SUN + FLOWER = SUNFLOWER</b>.</li>
+          <li><b>CHAIN IT:</b> the next fuse must start with the half you just ended on — <b>FLOWER + POT = FLOWERPOT</b>, then <b>POT + LUCK = POTLUCK</b>. Every link in the chain multiplies your points.</li>
+          <li>A wrong pair costs <b>2 seconds</b>. A hint costs <b>10 points</b>. You have <b>90 seconds</b> — fuse as many words as you can.</li>
+        </ol>
+        <p class="example">SUN + FLOWER → <b>SUNFLOWER</b> → FLOWER + POT → <b>FLOWERPOT</b> → POT + LUCK → <b>POTLUCK</b> ×3</p>
+        <p class="controls">Mouse: click tiles &nbsp;·&nbsp; Keys: 1–9, 0, A, B pick tiles &nbsp;·&nbsp; H hint &nbsp;·&nbsp; P pause &nbsp;·&nbsp; Enter start</p>
+      </div>
+      <button id="start-btn" class="big-btn">▶ &nbsp;START FUSING</button>
+      <p class="best-line">Best score: <b id="title-best">0</b></p>
+    </section>
+
+    <section id="screen-play" class="screen hidden">
+      <div id="chain-note">Fuse any two halves into a real word.</div>
+      <div id="board"></div>
+      <div id="feedback" class="info">Pick two tiles that fuse into a real word.</div>
+      <div class="play-row">
+        <button id="hint-btn" class="small-btn">💡 HINT (−10 pts)</button>
+        <button id="pause-btn" class="small-btn">⏸ PAUSE (P)</button>
+        <div id="found"><span class="label">WORDS FUSED</span><span id="found-list">—</span></div>
+      </div>
+    </section>
+
+    <section id="screen-paused" class="screen hidden">
+      <h2>PAUSED</h2>
+      <p>Take a breath. Your chain is waiting.</p>
+      <button id="resume-btn" class="big-btn">▶ &nbsp;RESUME</button>
+    </section>
+
+    <section id="screen-over" class="screen hidden">
+      <h2>TIME'S UP!</h2>
+      <div id="final-score">0</div>
+      <div class="stats">
+        <div><span class="label">WORDS FUSED</span><b id="stat-words">0</b></div>
+        <div><span class="label">BEST CHAIN</span><b id="stat-chain">×1</b></div>
+        <div><span class="label">BEST SCORE</span><b id="stat-best">0</b></div>
+      </div>
+      <p class="label">YOUR WORDS</p>
+      <p id="over-words">—</p>
+      <button id="again-btn" class="big-btn">↻ &nbsp;PLAY AGAIN</button>
+    </section>
+  </main>
+  <footer>90 seconds · fuse halves into real compound words · chain them to multiply your score</footer>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
